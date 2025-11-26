@@ -1,0 +1,50 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import Counter from '../components/Counter';
+---
+
+<MainLayout title="Home - PostHog Astro Demo">
+  <h1>Welcome to PostHog Astro Demo</h1>
+  
+  <p>
+    This is a demonstration app built with <strong>Astro</strong> and <strong>Solid.js</strong> 
+    to showcase PostHog integration and help identify potential bugs in the PostHog JavaScript SDK.
+  </p>
+
+  <div class="info-box">
+    <h2>About This Demo</h2>
+    <p>
+      This application demonstrates:
+    </p>
+    <ul style="margin-left: 2rem; margin-top: 0.5rem;">
+      <li>PostHog initialization with custom identity and groups</li>
+      <li>Manual pageview tracking with route patterns</li>
+      <li>localStorage-only persistence mode</li>
+      <li>Interactive Solid.js components for client-side interactions</li>
+    </ul>
+  </div>
+
+  <h2>PostHog Configuration</h2>
+  <p>
+    The PostHog SDK is initialized in the main layout with the following configuration:
+  </p>
+  <ul style="margin-left: 2rem;">
+    <li><code>capture_pageview: false</code> - Manual pageview tracking</li>
+    <li><code>persistence: "localStorage"</code> - Using only localStorage</li>
+    <li><code>person_profiles: "identified_only"</code> - Profiles for identified users only</li>
+  </ul>
+
+  <h2>Try It Out</h2>
+  <p>
+    Below is a simple counter component built with Solid.js. Try interacting with it 
+    and check your browser's developer console to see PostHog events.
+  </p>
+
+  <Counter client:load />
+
+  <div class="info-box" style="margin-top: 2rem;">
+    <strong>💡 Tip:</strong> Open your browser's developer console and check the Network tab 
+    to see PostHog API calls, or check localStorage to see the persisted data.
+  </div>
+</MainLayout>
+

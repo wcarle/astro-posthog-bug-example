@@ -1,0 +1,66 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import Navigation from '../components/Navigation';
+---
+
+<MainLayout title="About - PostHog Astro Demo">
+  <h1>About This Project</h1>
+  
+  <p>
+    This project was created to demonstrate and debug issues with the PostHog JavaScript SDK 
+    when used in an Astro application with Solid.js components.
+  </p>
+
+  <h2>Technical Stack</h2>
+  <ul style="margin-left: 2rem;">
+    <li><strong>Astro</strong> - Modern static site generator with partial hydration</li>
+    <li><strong>Solid.js</strong> - Reactive JavaScript framework for building user interfaces</li>
+    <li><strong>PostHog</strong> - Product analytics platform</li>
+  </ul>
+
+  <h2>PostHog Integration Details</h2>
+  <p>
+    The PostHog SDK is loaded via the official snippet in the main layout. 
+    Key features of this implementation:
+  </p>
+  
+  <div class="info-box">
+    <h3 style="margin-top: 0;">Identity Management</h3>
+    <p>
+      The app uses mock identity data:
+    </p>
+    <ul style="margin-left: 2rem; margin-top: 0.5rem;">
+      <li><strong>Distinct ID:</strong> <code>user_12345</code></li>
+      <li><strong>Company Group:</strong> <code>example_company_123</code></li>
+      <li><strong>Game Group:</strong> <code>demo_game_456</code></li>
+    </ul>
+  </div>
+
+  <div class="info-box">
+    <h3 style="margin-top: 0;">Route Pattern Tracking</h3>
+    <p>
+      Each page captures the route pattern using <code>Astro.routePattern</code> and 
+      sends it with the <code>$pageview</code> event. This helps track which route template 
+      generated the page, not just the URL.
+    </p>
+  </div>
+
+  <h2>Navigation Component</h2>
+  <p>
+    Below is a client-side navigation component that demonstrates Solid.js reactivity:
+  </p>
+
+  <Navigation client:load />
+
+  <h2>Bug Reporting</h2>
+  <p>
+    When you identify a bug:
+  </p>
+  <ol style="margin-left: 2rem;">
+    <li>Open your browser's developer console</li>
+    <li>Check the Network tab for PostHog API calls</li>
+    <li>Examine localStorage for PostHog data</li>
+    <li>Note the route pattern and any error messages</li>
+  </ol>
+</MainLayout>
+

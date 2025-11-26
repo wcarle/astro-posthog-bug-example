@@ -1,0 +1,70 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import Counter from '../components/Counter';
+import Navigation from '../components/Navigation';
+import InteractiveDemo from '../components/InteractiveDemo';
+---
+
+<MainLayout title="Demo - PostHog Astro Demo">
+  <h1>Interactive Demo Page</h1>
+  
+  <p>
+    This page showcases all the interactive Solid.js components in one place. 
+    Use these components to test PostHog event tracking and client-side interactions.
+  </p>
+
+  <div class="info-box">
+    <strong>🧪 Testing Instructions:</strong>
+    <ol style="margin-left: 2rem; margin-top: 0.5rem; margin-bottom: 0;">
+      <li>Open your browser's developer console (F12)</li>
+      <li>Navigate to the Network tab</li>
+      <li>Filter by "posthog" or "decide"</li>
+      <li>Interact with the components below</li>
+      <li>Observe the PostHog API calls and localStorage changes</li>
+    </ol>
+  </div>
+
+  <h2>Component 1: Counter</h2>
+  <p>
+    A simple counter with increment, decrement, and reset functionality. 
+    Tests basic Solid.js reactivity.
+  </p>
+  <Counter client:load />
+
+  <h2>Component 2: Navigation</h2>
+  <p>
+    A navigation component that tracks the current page. 
+    Tests route changes and state updates.
+  </p>
+  <Navigation client:load />
+
+  <h2>Component 3: Interactive Todo List</h2>
+  <p>
+    A more complex component with CRUD operations. 
+    Tests complex state management and user interactions.
+  </p>
+  <InteractiveDemo client:load />
+
+  <div class="info-box" style="margin-top: 2rem;">
+    <h3 style="margin-top: 0;">PostHog Data to Check</h3>
+    <p>In your browser console, you can verify PostHog data:</p>
+    <ul style="margin-left: 2rem; margin-top: 0.5rem;">
+      <li><code>localStorage</code> - Check for PostHog keys starting with "ph_"</li>
+      <li><code>window.posthog</code> - Access the PostHog instance</li>
+      <li><code>posthog.get_distinct_id()</code> - Get the current user ID</li>
+      <li><code>posthog.getGroups()</code> - Get the current group memberships</li>
+    </ul>
+  </div>
+
+  <h2>Expected Behavior</h2>
+  <p>
+    When you navigate to this page, PostHog should:
+  </p>
+  <ol style="margin-left: 2rem;">
+    <li>Initialize with the mock identity data</li>
+    <li>Capture a <code>$pageview</code> event with the route pattern</li>
+    <li>Store data in localStorage (check for keys like <code>ph_example_key_1234567890abcdefghijklmnopqrstuv_posthog</code>)</li>
+    <li>Associate events with the user ID and groups</li>
+  </ol>
+</MainLayout>
+
